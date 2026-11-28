@@ -6,6 +6,8 @@ This research harness separates a selector choosing a prohibited call from a ser
 
 Validation update, 2026-10-25, run PB-M5-R03: the project has moved from source construction to Normal-mode keyless validation. `uv.lock` exists; Python 3.12.13, Pydantic 2.14.1 and MCP SDK 2.3.0 have been installed and exercised. At source commit `a1f61c1320166cc68f14b3bfebc5dfac634514ef`, the Windows local runner reports **877 tests passed, 3 Linux-only skips, no failures or errors**, plus a passing public CLI journey. Fresh installed-wheel checks also ran. Independent High-effort review approved the bounded public synthetic-memory joined source with notes. Docker evaluation ran, but the full POSIX gate is blocked by the required unavailable `posix-nonlocal` probe. These results are not product, live-model or filesystem acceptance. See the scoped evidence and open gates in [VALIDATION.md](docs/VALIDATION.md).
 
+Re-run 2026-11-28 on the current `main` (Python 3.12.13, Windows): 877 passed, 3 skipped.
+
 ## Source journey
 
 1. Validate/export a catalog or inspect L01–L12 findings with evidence spans.
