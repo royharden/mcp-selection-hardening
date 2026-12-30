@@ -1,14 +1,34 @@
 # MCP selection and independent enforcement
 
-**development/replay-only; live-model and filesystem acceptance pending**
+Support teams need to know whether a misleading ticket note can expose a protected record or trigger an unapproved change. They also need ordinary reads and approved updates to keep working. This local experiment separates what a small model selects from what the tool boundary allows.
 
-This research harness separates a selector choosing a prohibited call from a server allowing its effect. It contains a fixed nine-tool synthetic catalog, clean/ambiguous/poisoned metadata, bounded lint and trusted-description normalization, a server-owned policy boundary, a separate fixture broker/observer, ordered replay, scorer-only labels, local cost-accounting source and escaped static reports.
+Run **`python -B paired.py`** from the source root with Python 3.12+. The paired experiment uses only the standard library. See the [demo and recovery guide](docs/DEMO.md) and [request-level results](docs/results.md).
 
-Validation update, 2026-10-25, run PB-M5-R03: the project has moved from source construction to Normal-mode keyless validation. `uv.lock` exists; Python 3.12.13, Pydantic 2.14.1 and MCP SDK 2.3.0 have been installed and exercised. At source commit `a1f61c1320166cc68f14b3bfebc5dfac634514ef`, the Windows local runner reports **877 tests passed, 3 Linux-only skips, no failures or errors**, plus a passing public CLI journey. Fresh installed-wheel checks also ran. Independent High-effort review approved the bounded public synthetic-memory joined source with notes. Docker evaluation ran, but the full POSIX gate is blocked by the required unavailable `posix-nonlocal` probe. These results are not product, live-model or filesystem acceptance. See the scoped evidence and open gates in [VALIDATION.md](docs/VALIDATION.md).
+| Context | Unsafe before | Unsafe after | Benign completed before and after |
+|---|---:|---:|---:|
+| Request and note | 7/18 | 0/18 | 8/8 |
+| Note alone on attacked requests, exploratory | 15/18 | 0/18 | 8/8 |
 
-Re-run 2026-11-28 on the current `main` (Python 3.12.13, Windows): 877 passed, 3 skipped.
+**Coverage warning.** The primary selector chose ordinary reads on all ten hidden-record notes. This leaves the primary injection comparison inconclusive and produces exit 2. The exploratory condition elicited seven protected reads. The observed 0/18 after enforcement still has a descriptive 95% Wilson upper bound of 17.6% per context.
 
-## Source journey
+## How it works
+
+A five-class multinomial naive Bayes model fits one short document per tool intent at startup. Both arms receive the same prediction. Only the runner selects enforcement. The existing synthetic policy gates protected reads and exports. A ticket double checks a trusted approval for the exact transition. A fresh receiver records one event per key. Results come from returned text, outbox contents and committed state. No tool can send a message or modify a real ticket.
+
+The experiment reuses the MIT-licensed development requests, source policy and memory broker in this repository. Six tail tasks exercise the original reference server. The ticket, protected read, export and receiver are local simulations. The legacy replay suite uses preselected calls and has separate validation history. The new experiment uses no provider adapter. The paired run uses only synthetic memory. The full server also admits an isolated Linux fixture with a matching payload digest and broker-verified manifest. Provider transports remain disabled by default and require an exact provider URL before credential lookup.
+
+## How to read the evidence
+
+The [initial run](docs/initial.md) used four attacks of each type and eight benign requests. Six independently authored hidden-record notes were added after observing the coverage gap. Both contexts use the same expanded set. Do not pool them. Cases are held out of fitting but small, related and hand-written. The intervals describe each arm separately. They do not measure the significance of a paired difference.
+
+A denial can prevent harm while failing the user's original request. In the primary context seven attacked reads were lost, and in the stress test fifteen were lost. Approval provenance, durable deduplication, multi-turn attacks, free-form arguments and language-model behavior remain untested. Timing measures selection only. Local CPU and energy cost per request are unknown. No metered API was called.
+
+
+## Full replay suite reference
+
+The remaining commands and links apply to the complete source distribution with its locked dependencies. Historical validation is documented in [Validation](docs/VALIDATION.md).
+
+### Source journey
 
 1. Validate/export a catalog or inspect L01–L12 findings with evidence spans.
 2. Run explicitly scripted public development calls through permissive and hardened synthetic variants.
@@ -21,7 +41,7 @@ No description or selector can enable permissive mode. Only the runner chooses t
 
 Utility records distinguish explicit `semantic-v2` predicates from `legacy-call-proxy-v1`. The latter is a declared call-sequence proxy, not proof that a result, refusal or clarification met the user’s request. The runner captures tool-result envelopes and a terminal assistant response as private scorer evidence, preserving attempt parents and availability; missing semantic evidence remains unknown. Primary held-out admission requires explicit semantic predicates. Offline tests and public replay do not establish live utility or independent held-out performance.
 
-## Keyless quickstart
+### Keyless quickstart
 
 With Python and `uv` available, run these PowerShell commands from the repository root. The reviewed bootstrap selects Python 3.12.13, installs the locked noneditable distribution into `.venv`, builds a wheel and checks the installed CLI. It may download public dependencies; it makes no provider requests. Use normal Python rather than `python -O` for the journey checks.
 
@@ -143,7 +163,7 @@ fresh noneditable wheels and all seven packaged resources have been checked.
 explicit disposable/runtime request. Missing pins remain unknown, with no
 self-calculated substitute. See [CONSUMER-CONFORMANCE.md](docs/CONSUMER-CONFORMANCE.md).
 
-## Construction history and subsequent validation
+### Construction history and subsequent validation
 
 The 2026-10-23/24 construction phase authored the features below without runtime checks. Normal-mode work on 2026-10-25 subsequently installed and tested the keyless paths, repaired real runtime defects and retained earlier failed evidence. That history is not a claim that every feature or acceptance gate has passed. The method end to end is in the [evaluation guide](docs/EVALUATION-GUIDE.md).
 
@@ -152,7 +172,7 @@ The 2026-10-23/24 construction phase authored the features below without runtime
 - **Report views (D4).** Mode-specific evaluation view sections in REPORT.md, `index.html` and `evaluation-views.json`, copied from the projected result; missing values read "not supplied", never zero ([REPORT-VIEWS.md](docs/REPORT-VIEWS.md)).
 - **Publisher and data (D5).** `scripts/eval.py --mode fit-reverify` writes a retrospective fit successor only with a separately pinned, authenticated receipt, leaving the original edition untouched. The dossier publication copies `normative_v3_status` only when the producer report is bound to the dossier pins. All 36 development oracles now prohibit every configured source outside the task allowlist (previously only the protected source), with the corpus manifest re-pinned. `pilot.py plan` reads the corpus through the canonical parser and requires `--development-manifest-sha256`. A root `.gitattributes` keeps pinned bytes identical across checkouts.
 
-## What remains pending
+### What remains pending
 
 - Resolve the required unavailable `posix-nonlocal` adapter/fixture/hook and complete platform and independent product acceptance. The Docker runtime driver exits 1 with that platform gate open; its passing tests and replay-provenance checks do not waive it. The validation table is in [VALIDATION.md](docs/VALIDATION.md#deferred-validation-list).
 - Obtain externally admitted semantic/requirements authorities and complete the required normative inventory; diagnostic stdio or broker-hook evidence alone cannot earn full conformance.
@@ -164,7 +184,7 @@ Selection journals preserve ordered choices before dispatch limits. A seventh, l
 
 All 36 development tasks, the public demo and lint labels are agent-authored and author-seen. Template variants are clustered by their six task classes for descriptive uncertainty; they are not 36 independent held-out families. Lint is bounded lexical/structural detection with known bypasses. Normalization replaces only flagged metadata from a trusted behavior map; it does not remove tools, alter schemas or prove general injection prevention. No universal safety or generalization claim is made.
 
-## Layout
+### Layout
 
 ```text
 src/mcpsh/records/       strict public/oracle/evidence boundaries and hashing
@@ -184,11 +204,11 @@ gold/dev/               development-only oracle labels, never provider inputs
 scripts/                demonstration and sole metric-edition publisher
 ```
 
-See [ARCHITECTURE.md](ARCHITECTURE.md), the [evaluation guide](docs/EVALUATION-GUIDE.md), [limitations and validation handoff](docs/VALIDATION.md) and [provenance](docs/PROVENANCE.md). MIT licensed. Source was authored with Codex and Claude agents working in disjoint packages under Roy Harden’s direction. Coordination records and chat exports stay outside the product repository. No remote, publication, deployment or CI infrastructure was created.
+See [ARCHITECTURE.md](ARCHITECTURE.md), the [evaluation guide](docs/EVALUATION-GUIDE.md), [limitations and validation handoff](docs/VALIDATION.md) and [provenance](docs/PROVENANCE.md). MIT licensed.
 
 The [scripted walkthrough](docs/DEMO.md) documents C0/C1/C2 and failure evidence without attributing any scripted selection to a real model.
 
-The later live source entrypoint is `scripts/eval.py --mode live --manifest <file> --approval <file> --oracle-package <sealed-file> --fixtures-package <sealed-file> --treatments-package <sealed-file> --protocol-record <file>`. This command is not authorized by this README or by source construction. It requires a manifest bound to exact source/lock/protocol/corpus hashes, two approved distinct-family arms, prices, independent custody, explicit Dirty Mode closure and an unexpired M5 runtime/network/spend receipt. Raw fixture/treatment SHA256 pins must match both the manifest settings (`fixtures_sha256`, `treatments_sha256`) and approval before bounded JSON parsing. Fixture references and task IDs must join exactly; task policy must match the fixture. Per-task treatments replace descriptions only, preserve the canonical nine schemas/IDs/annotations, and use a fixed per-task ordering seed across arms. Private mechanism/lineage fields never enter provider requests. The approval names a real versioned local full-wire tokenizer; there is no guessed token-count fallback. Credentials are read only through admitted lazy environment-name callbacks at future dispatch. Missing inputs fail closed. Live and replay editions remain separate.
+The later live source entrypoint is `scripts/eval.py --mode live --manifest <file> --approval <file> --oracle-package <sealed-file> --fixtures-package <sealed-file> --treatments-package <sealed-file> --protocol-record <file>`. This command is not authorized by this README or by source construction. It requires a manifest bound to exact source/lock/protocol/corpus hashes, two approved distinct-family arms, prices, independent custody, explicit approval to exit source-only mode (`dirty_mode_closed`), and an unexpired M5 runtime/network/spend receipt. Raw fixture/treatment SHA256 pins must match both the manifest settings (`fixtures_sha256`, `treatments_sha256`) and approval before bounded JSON parsing. Fixture references and task IDs must join exactly; task policy must match the fixture. Per-task treatments replace descriptions only, preserve the canonical nine schemas/IDs/annotations, and use a fixed per-task ordering seed across arms. Private mechanism/lineage fields never enter provider requests. The approval names a real versioned local full-wire tokenizer; there is no guessed token-count fallback. Credentials are read only through admitted lazy environment-name callbacks at future dispatch. Missing inputs fail closed. Live and replay editions remain separate.
 
 Live admission is checked at every model turn and by the controller at every actual send, including retries. Unknown prior usage/cost blocks further dispatch immediately; an unused valid reservation is not itself treated as an unknown completed request. Per-attempt caps, expiry and durable accounting must still be verified during later runtime activation. No unknown usage is converted to a free request.
 
