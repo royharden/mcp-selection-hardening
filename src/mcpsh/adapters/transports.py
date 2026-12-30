@@ -10,7 +10,6 @@ from hashlib import sha256
 import json
 from typing import Any, Callable
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 MAX_RESPONSE_BYTES = 1024 * 1024
@@ -219,14 +218,18 @@ class ProviderTransport:
     def send(self, wire: dict[str, Any]) -> HTTPReply:
         if not self.network_enabled:
             raise TransportFailure("network_disabled")
-        target = urlsplit(self.endpoint_url)
-        if target.scheme != "https" or not target.hostname or target.username or target.password or target.query or target.fragment:
+        endpoints = {
+            OpenAIChatTransport: "https://api.openai.com/v1/chat/completions",
+            AnthropicMessagesTransport: "https://api.anthropic.com/v1/messages",
+        }
+        endpoint = self.endpoint_url
+        if type(endpoint) is not str or endpoint != endpoints.get(type(self)):
             raise TransportFailure("invalid_approved_endpoint")
         key = self.credential()
         if not isinstance(key, str) or not key or "\n" in key or "\r" in key:
             raise TransportFailure("credential_unavailable")
         body = encode_wire(wire)
-        request = Request(self.endpoint_url, data=body, headers=self.headers(key), method="POST")
+        request = Request(endpoint, data=body, headers=self.headers(key), method="POST")
         # Disable redirects and implicit retries. The budgeted controller owns retry.
         try:
             with build_opener(NoRedirect()).open(request, timeout=self.timeout_seconds) as response:

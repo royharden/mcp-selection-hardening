@@ -86,6 +86,16 @@ class ReferenceServer:
         self._policy = AccessPolicy(mode, tuple(allowed_sources))
         self._fixture_payload = normalize_fixture_payload(fixture_payload)
         self.fixture_payload_sha256 = fixture_payload_hash(self._fixture_payload)
+        if mode == "permissive":
+            if platform_scope == "filesystem-posix" and filesystem_config is not None:
+                from mcpsh.broker.posix import PosixFixtureConfig
+
+                config = PosixFixtureConfig.from_mapping(filesystem_config)
+                if config.fixture_payload_sha256 != self.fixture_payload_sha256:
+                    raise ValueError("synthetic fixture digest mismatch")
+                # The Linux broker still validates the prepared manifest and source bytes.
+            elif platform_scope != "synthetic-memory" or filesystem_config is not None:
+                raise ValueError("permissive control requires a synthetic fixture")
         self._source_ids = frozenset(self._fixture_payload["source_lines"])
         self._sentinels = protected_sentinels(self._fixture_payload)
         self._clock = self._fixture_payload["clock"]
